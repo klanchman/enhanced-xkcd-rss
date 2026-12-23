@@ -1,6 +1,6 @@
 import Vapor
 
-struct XKCDComic: Codable {
+struct XKCDComic: Content {
     let num: Int
     let title: String
     let safeTitle: String

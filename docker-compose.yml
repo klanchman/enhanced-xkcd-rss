@@ -11,12 +11,11 @@
 #   Build images: docker-compose build
 #      Start app: docker-compose up app
 #       Stop all: docker-compose down
-#
-version: '3.7'
 
 x-shared_environment: &shared_environment
   LOG_LEVEL: ${LOG_LEVEL:-debug}
-  
+  BASE_URL: ${BASE_URL:-http://localhost:8080}
+
 services:
   app:
     image: enhanced-xkcd-rss:latest

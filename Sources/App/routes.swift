@@ -87,9 +87,8 @@ private func getFeedItems(for req: Request) async throws -> [XKCDFeedItem] {
 extension JSONFeed.Item {
     init(from item: XKCDFeedItem, request: Request) async throws {
         id = item.guid
-        let viewBytes = try await request.view.render("description", item.description).data
-            .readableBytesView
-        contentHTML = String(decoding: viewBytes, as: UTF8.self)
+        let view = try await request.view.render("description", item.description)
+        contentHTML = String(buffer: view.data)
         url = item.link
         title = item.title
         summary = nil
@@ -97,5 +96,3 @@ extension JSONFeed.Item {
         datePublished = item.publishDate
     }
 }
-
-extension XKCDComic: Content {}

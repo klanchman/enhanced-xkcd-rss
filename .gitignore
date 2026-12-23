@@ -9,4 +9,7 @@ db.sqlite
 .env
 .env.*
 !.env.example
+!.env.testing
 .vscode
+mise.local.toml
+.mise.local.toml
