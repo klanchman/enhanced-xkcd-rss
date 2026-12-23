@@ -1,7 +1,7 @@
 import Foundation
 import Vapor
 
-final class XKCDService {
+final class XKCDService: Sendable {
     private static let baseURL = "https://xkcd.com"
     private static let infoPath = "info.0.json"
 
@@ -16,6 +16,7 @@ final class XKCDService {
     /// Fetches an xkcd comic by id, or the latest comic if no id is provided.
     ///
     /// - Parameter id: the id of the comic to fetch, or nil to fetch the latest comic
+    /// - Throws: Throws an error if the request fails or the response cannot be decoded into an `XKCDComic`.
     /// - Returns: an XKCDComic object containing info about the comic
     func getComic(id: Int? = nil) async throws -> XKCDComic {
         let url: String

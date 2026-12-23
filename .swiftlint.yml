@@ -14,7 +14,7 @@ disabled_rules:
   - line_length
   - no_space_in_method_call
   - opening_brace
-  - operator_whitespace
+  - function_name_whitespace
   - return_arrow_whitespace
   - statement_position
   - switch_case_alignment

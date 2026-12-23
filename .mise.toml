@@ -1,0 +1,29 @@
+[tools]
+swift = "6.4.4"
+
+[tools."spm:realm/SwiftLint"]
+version = "0.65.1"
+
+# On Ubuntu 26.04, we need to compile due to libxml version not matching SwiftLint's precompiled binaries
+[tools."spm:realm/SwiftLint".platforms]
+linux-x64 = { artifactbundle = false }
+
+[tasks.build]
+description = "Builds the app"
+run = "swift build"
+
+[tasks.test]
+description = "Runs the test suite"
+run = "swift test"
+
+[tasks.lint]
+description = "Runs SwiftLint"
+run = "swiftlint"
+
+[tasks.format]
+description = "Formats all Swift source files"
+run = "find Sources Tests -name '*.swift' -print0 | xargs -0 swift format --in-place --parallel --configuration swift-format.json"
+
+[tasks.lint-format]
+description = "Lints the formatting of all Swift source files"
+run = "find Sources Tests -name '*.swift' -print0 | xargs -0 swift format lint --strict --parallel --configuration swift-format.json"

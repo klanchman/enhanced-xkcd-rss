@@ -1,5 +1,10 @@
-// swift-tools-version:5.9
+// swift-tools-version:6.4
 import PackageDescription
+
+let commonSwiftSettings: [SwiftSetting] = [
+    .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+    .enableUpcomingFeature("InferIsolatedConformances"),
+]
 
 let package = Package(
     name: "enhanced-xkcd-rss",
@@ -8,11 +13,11 @@ let package = Package(
     ],
     dependencies: [
         // 💧 A server-side Swift web framework.
-        .package(url: "https://github.com/vapor/vapor.git", from: "4.89.0"),
+        .package(url: "https://github.com/vapor/vapor.git", from: "4.122.4"),
         // 🍃 An expressive, performant, and extensible templating language built for Swift.
-        .package(url: "https://github.com/vapor/leaf.git", from: "4.2.4"),
+        .package(url: "https://github.com/vapor/leaf.git", from: "4.5.2"),
 
-        .package(url: "https://github.com/vapor/queues.git", from: "1.14.0"),
+        .package(url: "https://github.com/vapor/queues.git", from: "1.18.0"),
     ],
     targets: [
         .executableTarget(
@@ -21,13 +26,14 @@ let package = Package(
                 .product(name: "Leaf", package: "leaf"),
                 .product(name: "Vapor", package: "vapor"),
                 .product(name: "Queues", package: "queues"),
-            ]
+            ],
+            swiftSettings: commonSwiftSettings
         ),
         .testTarget(
             name: "AppTests",
             dependencies: [
                 .target(name: "App"),
-                .product(name: "XCTVapor", package: "vapor"),
+                .product(name: "VaporTesting", package: "vapor"),
 
                 // Workaround for https://github.com/apple/swift-package-manager/issues/6940
                 .product(name: "Vapor", package: "vapor"),

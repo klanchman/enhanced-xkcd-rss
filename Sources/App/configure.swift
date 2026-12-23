@@ -12,19 +12,22 @@ public func configure(_ app: Application) async throws {
     app.config = try AppConfig()
     app.xkcdFeedStorage = XKCDFeedStorage()
 
-    app.logger.notice("Fetching latest xkcd comics")
-    try? await app.xkcdFeedStorage.getLatestComics(
-        service: XKCDService(client: app.client, logger: app.logger)
-    )
-
     // register routes
     try routes(app)
 
-    for minute in stride(from: 5, through: 60, by: 10) {
-        app.queues.schedule(XKCDFeedUpdateJob()).hourly().at(.init(integerLiteral: minute))
-    }
+    // Don't hit the network or start background jobs while testing.
+    if app.environment != .testing {
+        app.logger.notice("Fetching latest xkcd comics")
+        try? await app.xkcdFeedStorage.getLatestComics(
+            service: XKCDService(client: app.client, logger: app.logger)
+        )
 
-    try app.queues.startScheduledJobs()
+        for minute in stride(from: 5, through: 60, by: 10) {
+            app.queues.schedule(XKCDFeedUpdateJob()).hourly().at(.init(integerLiteral: minute))
+        }
+
+        try app.queues.startScheduledJobs()
+    }
 }
 
 private struct AppConfigKey: StorageKey {
